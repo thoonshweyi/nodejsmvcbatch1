@@ -1,0 +1,142 @@
+=> Node.js MVC ?
+Architecture Pattern
+
+MVC = Model View Controller
+
+Without MVC
+Problems
+1. Route (All Logic)
+2. Database (Mix Query)
+3. HTML
+4. Can't Reuse
+5. Bug Fix
+6. Hard Team Work
+7. Hard Maintenance
+
+
+With MVC
+Profit
+1. Clear Code
+2. File Sort
+3. Reuse
+4. Debug
+5. Team Work
+6. Good Maintenance
+
+https:://abc.com/productindex.html
+
+app.get('/students',async(req,res)){
+    const students = await Student::find();
+
+    let html = "";
+
+    students.forEach(student=>{
+        html += `
+            <h1>${student.name}</h1>
+        `;
+    })
+
+    res.send(html);
+}
+
+index(){
+    features
+    Developers
+    Files
+
+    Maintenance
+}
+-----------------------------------------------------------------------------
+Model = Database
+View = User's page
+Controller = Logic
+-----------------------------------------------------------------------------
+= Model
+Direct Connect with MongoDB (DB နှင့်တိုက်ရိုက်ချိတ်ဆက်)
+
+Data Create
+Data Read
+Data Update
+Data Delete
+
+Student.create();
+Student.find()
+Student.findById();
+Student.deleteOne();
+-----------------------------------------------------------------------------
+=View (User UI)
+Home Page
+Login Page
+Student List Page
+Product Detail Page
+
+Node.js MVC use EJS view engine
+
+EJS = Embedded JavaScript (Template Engine)
+
+<h1><%= student.name ></h1>
+-----------------------------------------------------------------------------
+=Controller (Logic Layer)
+
+Request (accept)
+Model (call)
+Data (take)
+View (send)
+-----------------------------------------------------------------------------
+= MVC Work Flow (ပေါင်းစပ်အလုပ်လုပ်ပုံ)
+
+Browser Request > Route > CONTROLLER > MODEL > MongoDB > CONTROLLER > VIEW > Broswer Response
+-----------------------------------------------------------------------------
+MVC Folder Structure
+
+Project Folder 
+
+-models
+    Student.js
+-views
+    students
+        index.ejs
+-controllers
+    studentController.js
+-routers
+    studentRoutes.js
+-public
+app.js / server.js
+-----------------------------------------------------------------------------
+studentmvc project
+
+-config
+    -db.js
+-controllers
+    -studentController.js
+-models
+    -Student.js
+-public
+-routers
+    -studentRoutes.js
+-views
+    -students
+        -index.ejs
+app.js / server.js
+package.json
+.env
+
+
+-config
+-controllers
+-models
+-public
+-routers
+-views
+app.js
+package.json
+.env
+-----------------------------------------------------------------------------
+=> package.json
+    Project's Identity Card
+    
+    Project Name
+    Version
+    Scripts
+    Dependencies
+-----------------------------------------------------------------------------

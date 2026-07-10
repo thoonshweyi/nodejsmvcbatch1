@@ -1,0 +1,9 @@
+1. Initialize Node Project
+npm init -y
+
+2. Install Express
+npm install express
+
+3. Install EJS
+npm install ejs
+

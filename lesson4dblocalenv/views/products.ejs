@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My App</title>
+</head>
+<body>
+    <h1>Welcome to Product Page</h1>
+
+    <table>
+        <thead>
+            <th>No</th>
+            <th>Name</th>
+            <th>Price</th>
+        </thead>
+        <tbody>
+        <% products.forEach((product,index)=>{ %>
+            <tr>
+                <td><%= index + 1 %></td>
+                <td><%= product.name %></td>
+                <td><%= product.price %> MMK</td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>
