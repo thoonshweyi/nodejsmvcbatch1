@@ -1,0 +1,23 @@
+1. Initialize Node Project
+npm init -y
+
+2. Install Express
+npm install express
+
+3. Install EJS
+npm install ejs
+
+4. Install MongoDB
+    npm install mongoose
+
+5. Install Dotenv
+npm install dotenv
+
+6. Install Method Overwrite
+https://www.npmjs.com/package/method-override
+npm i method-override
+
+    var methodOverride = require('method-override')
+    
+    // override with POST having ?_method=DELETE
+    app.use(methodOverride('_method'))
