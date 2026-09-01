@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Create</title>
+    <link href="/style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div class="container">
+        
+        <h1>Student Create</h1>
+        <a href="/students">Back</a>
+        <br/><br/>
+
+        <form action="/students" method="POST">
+            <div>
+                <label for="">Name</label>
+                <input type="text" name="name" required />
+            </div>
+            
+            <br/>
+
+            <div>
+                <label for="">Email</label>
+                <input type="email" name="email" required />
+            </div>
+            
+            <br/>
+
+            <div>
+                <label for="">Phone</label>
+                <input type="text" name="phone" required />
+            </div>
+            
+            <br/>
+
+            <div>
+                <label for="">Course</label>
+                <input type="text" name="course" required />
+            </div>
+
+            <br/>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

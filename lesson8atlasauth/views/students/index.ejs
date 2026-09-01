@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Index</title>
+    <link href="/style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div class="container">
+        
+        <h1>Student Lists</h1>
+        <% if(currentUser){ %>
+            <p>Login User: <%= currentUser.name %></p>
+            <p>Role: <%= currentUser.role %></p>
+        <% } %>
+
+        <a href="/students/create">Create Student</a>
+
+        <form action="/logout" method="POST" class="inline">
+            <button type="submit">Logout</button>
+        </form>
+        <br/><br/>
+
+        <table>
+            <thead>
+                <th>No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Course</th>
+                <th>Action</th>
+            </thead>
+            <tbody>
+                <% if(students && students.length > 0){ %>
+                    <% students.forEach((student,idx)=>{ %>
+                        <tr>
+                            <td><%= idx + 1 %></td>
+                            <td><%= student.name %></td>
+                            <td><%= student.email %></td>
+                            <td><%= student.phone %></td>
+                            <td><%= student.course %></td>
+                            <td>
+                                <a href="/students/<%= student._id %>">View</a>
+                                <a href="/students/<%= student._id %>/edit">Edit</a>
+                                <form action="/students/<%= student._id %>?_method=DELETE" method="POST" class="inline">
+                                    <button onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% }else{ %>
+                    <tr>
+                        <td colspan="5">No students found.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
