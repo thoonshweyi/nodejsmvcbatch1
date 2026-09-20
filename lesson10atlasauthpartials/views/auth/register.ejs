@@ -1,0 +1,40 @@
+<%- include("../partials/header") %>
+    <div class="page-header">
+        <h3>Register</h3>
+    </div>
+        <form class="form-box" action="/register" method="POST">
+            <div class="form-group">
+                <label for="">Name</label>
+                <input type="text" name="name" id="name" required />
+            </div>
+            
+            <br/>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required />
+            </div>
+            
+            <br/>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required />
+            </div>
+            
+            <br/>
+
+            <div class="form-group">
+                <label for="role">Role</label>
+                <select name="role" id="role" required>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <br/>
+
+            <button type="submit">Submit</button>
+        </form>
+<%- include("../partials/footer") %>
+   

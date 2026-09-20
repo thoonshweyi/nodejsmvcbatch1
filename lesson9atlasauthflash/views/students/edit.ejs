@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <link href="/style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div class="container">
+        
+        <h1>Edit Student</h1>
+        <a href="/students">Back</a>
+        <br/><br/>
+
+        <form action="/students/<%= student._id %>?_method=PUT" method="POST">
+            <div>
+                <label for="">Name</label>
+                <input type="text" name="name" value="<%= student.name %>" required />
+            </div>
+        
+            <br/>
+
+            <div>
+                <label for="">Email</label>
+                <input type="email" name="email" value="<%= student.email %>" required />
+            </div>
+            
+            <br/>
+
+            <div>
+                <label for="">Phone</label>
+                <input type="text" name="phone" value="<%= student.phone %>" required />
+            </div>
+            
+            <br/>
+
+            <div>
+                <label for="">Course</label>
+                <input type="text" name="course" value="<%= student.course %>" required />
+            </div>
+
+            <br/>
+            
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+</body>
+</html>

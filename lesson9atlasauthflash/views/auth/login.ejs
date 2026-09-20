@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="/style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    
+            <!-- req.flash("success","Student created") -->
+            <!-- req.flash("success","Welcome student") -->
+            <!-- {success:["Student created", "Welcome student"]} -->
+    <% if(success && success.length > 0){ %>
+        <div class="alert alert-success">
+            <%= success[0] %>
+        </div>
+    <% } %>
+
+    <% if(error && error.length > 0){ %>
+        <div class="alert alert-error">
+            <%= error[0] %>
+        </div>
+    <% } %>
+
+    <div>
+        <h2>Student MVC</h2>
+    </div>
+    <div class="container">
+        
+        <h1>Login</h1>
+        <br/><br/>
+
+        <form action="/login" method="POST">
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required />
+            </div>
+            <br/>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required />
+            </div>
+            <br/>
+
+            <a href="/register">Register</a>
+            <button type="submit" class="btn">Submit</button>
+        </form>
+    </div>
+</body>
+</html>
