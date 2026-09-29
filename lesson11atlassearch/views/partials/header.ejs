@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student MVC</title>
+    <link href="/css/style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    
+    <div class="navbar">
+        <h3>Student MVC</h3>
+        <div>
+            <% if(currentUser){ %>
+                <a href="/students">Students</a>
+
+                <% if(currentUser.role === 'admin'){ %>
+                    <a href="/students/create">Create Student</a>
+                <% } %>
+
+                <span class="user-badge">
+                    <%= currentUser.name %> (<%= currentUser.role %>)
+                </span>
+
+                <form action="/logout" method="POST" class="inline">
+                    <button type="submit">Logout</button>
+                </form>
+            <% }else{ %>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            <% } %>
+        </div>
+    </div>
+
+    <div class="container">
+        <% if(success && success.length > 0){ %>
+            <div class="alert alert-success">
+                <%= success[0] %>
+            </div>
+        <% } %>
+
+        <% if(error && error.length > 0){ %>
+            <div class="alert alert-error">
+                <%= error[0] %>
+            </div>
+        <% } %>

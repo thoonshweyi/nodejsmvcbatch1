@@ -1,0 +1,13 @@
+<%- include("../partials/header") %>
+    <div class="page-header">
+        <h3>Student Detail</h3>
+        <a href="/students" class="btn btn-secondary">Back</a>
+    </div>
+
+        <div class="card">
+            <p><strong>Name: </strong> <%= student.name %></p>
+            <p><strong>Email: </strong> <%= student.email %></p>
+            <p><strong>Phone: </strong> <%= student.phone %></p>
+            <p><strong>Course: </strong> <%= student.course %></p>
+        </div>
+<%- include("../partials/footer") %>

@@ -1,0 +1,45 @@
+1. Initialize Node Project
+npm init -y
+
+2. Install Express
+npm install express
+
+3. Install EJS
+npm install ejs
+
+4. Install MongoDB
+    npm install mongoose
+
+5. Install Dotenv
+npm install dotenv
+
+6. Install Method Overwrite
+https://www.npmjs.com/package/method-override
+npm i method-override
+
+    var methodOverride = require('method-override')
+    
+    // override with POST having ?_method=DELETE
+    app.use(methodOverride('_method'))
+
+7. Install bcryptjs
+    npm i bcryptjs
+
+8. Install express.session
+    npm i express-session
+
+SESSION_SECRET=mysecretkey
+
+9. Install connect flash (v ^^0.1.1)
+    npm i connect-flash
+    var flash = require('connect-flash');
+
+    app.use(flash());
+
+    // Current User Global Variable by pass currentUser.name, currentUser.role
+    app.use((req,res,next)=>{
+        res.locals.currentUser = req.session.user || null;
+        res.locals.success = req.flash("success");
+        res.locals.error = req.flash("error");
+        next();
+    })
