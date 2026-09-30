@@ -6,6 +6,11 @@ const studentController = {
             const q = req.query.q?.trim() || "";
             console.log(q);
 
+            const page = parseInt(req.query.page) || 1; // default 1
+            const limit = parseInt(req.query.limit) || 5; // default 1
+            const skip = (page - 1) * limit; // 1st page 5 [(1 - 1) * 5 = 0], 2nd page 5 [ (2 - 1) * 5 = 1 * 5 = 5] 
+
+
             const filter = q ? {
                 $or:[
                     {
@@ -35,27 +40,24 @@ const studentController = {
                 ]
             } :{};
 
-            const page = Math.max(parseInt(req.query.page) || 1,1); // NaN ignore
-            const limit = 2;
-            const skip = (page - 1) * limit;
+            const totalStudents = await Student.countDocuments(filter);
 
             const students = await Student
             .find(filter)
             .sort({createdAt: -1})
             .skip(skip)
-            .limit(limit)
-            ;
+            .limit(limit);
 
-
-            const total = await Student.countDocuments(filter);
-            const totalpages = Math.max(Math.ceil(total/limit),1);
+            const totalPages = Math.ceil(totalStudents/limit);
 
             res.render("students/index",{
                 students,
                 q,
-                page,
-                totalpages,
-			    limit,
+                totalStudents,
+                limit: limit,
+                currentPage: page,
+                totalPages,
+                query: req.query // for up coming page Query String
             });
         }catch(error){
             // res.send(error.message)
