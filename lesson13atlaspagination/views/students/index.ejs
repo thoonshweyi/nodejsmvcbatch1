@@ -1,0 +1,99 @@
+<%- include("../partials/header") %>
+    <div class="page-header">
+        <h3>Student List</h3>
+    </div>
+
+    <form class="search-form" action="/students" method="GET">
+        <input type="text" name="q" value="<%= q || '' %>" placeholder="Search name, email, phone or course...."/>
+        
+        <input type="hidden" name="page" value="<%= currentPage %>">
+        <!-- <input type="hidden" name="limit" value="<%= limit %>"> -->
+        
+        <button type="submit" class="btn">Search</button>
+        <% if(q){ %>
+            <a href="/students" class="btn btn-secondary">Clear</a>
+        <% } %>
+
+        <select name="limit" id="" onchange="this.form.submit()">
+            <option value="5" <%= limit === 5 ? "selected" : '' %>>5</option>
+            <option value="10" <%= limit === 10 ? "selected" : '' %>>10</option>
+            <option value="25" <%= limit === 25 ? "selected" : '' %>>25</option>
+            <option value="50" <%= limit === 50 ? "selected" : '' %>>50</option>
+        </select>
+    </form>
+        <% if(q){ %>
+            <p class="search-result">Search result for : <strong><%=q %></strong> - <%= students.length %> student(s) found.</p>
+        <% } %>
+
+        <table>
+            <thead>
+                <th>No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Course</th>
+                <th>Action</th>
+            </thead>
+            <tbody>
+                <% if(students && students.length > 0){ %>
+                    <% students.forEach((student,idx)=>{ %>
+                        <tr>
+                            <!-- <td><%= (currentPage - 1) * limit + (idx+1) %></td> -->
+                            <td><%= ((currentPage - 1) * limit) + (idx+1) %></td>
+                            <td><%= student.name %></td>
+                            <td><%= student.email %></td>
+                            <td><%= student.phone %></td>
+                            <td><%= student.course %></td>
+                            <td>
+                                <a href="/students/<%= student._id %>">View</a>
+                                <a href="/students/<%= student._id %>/edit">Edit</a>
+                                <form action="/students/<%= student._id %>?_method=DELETE" method="POST" class="inline">
+                                    <button onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% }else{ %>
+                    <tr>
+                        <td colspan="6">No students found.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+
+        <!-- pagination controls -->
+            <% if(totalPages > 1){ %>
+                <div class="pagination">
+                    <!-- pre button -->
+                    <% if(currentPage > 1){ %>
+                        <!-- <a href="?<%= q ? 'q=' + encodeURIComponent(q) + '&' : '' %>page=<%= currentPage - 1 %>&limit=<%= limit %>">Previous</a> -->
+                        <a href="/students?q=<%=  encodeURIComponent(q) %>&page=<%= currentPage - 1 %>&limit=<%= limit %>">Previous</a>
+                    <% } %>
+
+                    <!-- Page Numbers -->
+                    <% for(let i=1; i<= totalPages; i++){ %>
+                        <% if(i== currentPage){ %>
+                            <strong><%= i %></strong>
+                        <% }else{ %>
+                            <!-- http://localhost:3000/students -->
+                            <!-- http://localhost:3000/students?q=su+su&page=1&limit=5 -->
+                            <!-- <a href="?<%= q ? 'q=' + encodeURIComponent(q) + '&' : '' %>page=<%= i%>&limit=<%= limit %>"><%= i %></a> -->
+                           <a href="/students?q=<%=  encodeURIComponent(q) %>&page=<%= i%>&limit=<%= limit %>"><%= i %></a>
+                            <% } %>
+                    <% } %>
+                   
+                    <!-- Next button -->
+                    <% if(currentPage < totalPages){ %>
+                        <!-- <a href="?<%= q ? 'q=' + encodeURIComponent(q) + '&' : '' %>page=<%= currentPage + 1 %>&limit=<%= limit %>">Next</a> -->
+                        <a href="/students?q=<%=  encodeURIComponent(q) %>&page=<%= currentPage + 1 %>&limit=<%= limit %>">Next</a>
+                    <% } %>
+                </div>
+
+                <!-- Page Info -->
+                <div class="page-info">
+                    Page <%= currentPage %> of <%= totalPages %>, (Showing <%= students.length %> of <%= totalStudents %> students)
+                </div>
+            <% } %>
+
+
+<%- include("../partials/footer") %>
