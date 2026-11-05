@@ -1,0 +1,22 @@
+<%- include("../partials/header") %>
+    <div class="page-header">
+        <h3>Login</h3>
+    </div>
+        <form class="form-box" action="/login" method="POST">
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required />
+            </div>
+            <br/>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required />
+            </div>
+            <br/>
+
+            <button type="submit" class="btn">Submit</button>
+        </form>
+<%- include("../partials/footer") %>
+    
