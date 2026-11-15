@@ -53,10 +53,12 @@ const createUpload = (folderName)=>{
 		const extension = path.extname(file.originalname).toLocaleLowerCase();
 
 		const mimeTypeAllowed = allowMimeTypes.includes(file.mimetype);
-		const extensionAllowed = allowMimeTypes.includes(file.extension);
+		const extensionAllowed = allowExtesions.includes(extension);
 
 		if(!mimeTypeAllowed || !extensionAllowed){
-			return  cb(new Error('Only JPG, JPEG, PNG and WEBP images are allowed'),false); // Reject file with error
+			// return  cb(new Error('Only JPG, JPEG, PNG and WEBP images are allowed.'),false); // Reject file with error
+			const FILE_TYPE_ERROR = "FILE_TYPE_INVALID";
+			return  cb(new Error(FILE_TYPE_ERROR),false);
 		}
 		cb(null, true);
 	}

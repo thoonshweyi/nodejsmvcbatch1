@@ -8,6 +8,8 @@ var flash = require('connect-flash');
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
+const blogRoutes = require("./routes/blogRoutes");
+
 
 
 const app = express();
@@ -47,16 +49,55 @@ app.use((req,res,next)=>{
     next();
 })
 
+// Main Route
 app.use('/',authRoutes);
 
-// Routes 
+// Home Page Routes
 app.get('/',(req,res)=>{
     res.redirect("/students");
 });
 
+// Routes
 app.use('/students',studentRoutes);
+app.use('/blogs', blogRoutes);
 
+app.use((req,res)=>{
+    return res.status(404).send("404 - Page not found");
+});
+
+// Error Handler Middleware
+app.use((error,req,res,next)=>{
+    if(error.code === "LIMIT_FILE_SIZE"){
+        req.flash("error", "Image must not be larger than 2MB.");
+        return res.redirect(req.get('referer') || "/");
+    }
+
+    // if(error.message === "Only JPG, JPEG, PNG and WEBP images are allowed."){
+    //     req.flash("error", error.message);
+    //     return res.redirect(req.get('referer') || "/");
+    // }
+
+    if(error.message === "FILE_TYPE_INVALID"){
+        req.flash("error", "Only JPG, JPEG, PNG and WEBP images are allowed.");
+        return res.redirect(req.get('referer') || "/");
+    }
+
+    console.error(error);
+
+    req.flash("error", "Something went wrong.");
+    return res.redirect(req.get('referer') || "/");
+})
 
 app.listen(PORT,()=>{
     console.log(`Server running on ${PORT}. http://localhost:3000`);
 });
+
+// Express - 3 type of Middleware
+    // (i) Regular Middleware, has 3 Parameters
+        // eg: app.use(req,res,next)=>{....});
+
+    // (ii) Router Handler Middleware, has 3 Parameters
+            // app.get('/',(req,res,next)=>{ .... });
+
+    // (iii) Error Handler Middleware, Must has 4 Parameters ****
+            // app.use((error,req,res,next)=>{....});

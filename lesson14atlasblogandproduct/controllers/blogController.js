@@ -1,72 +1,58 @@
+const fs = require('fs');
+const path = require('path');
 const Blog = require("../models/Blog");
+
+
+const UPLOAD_DIR = path.join(process.cwd(),"public","uploads");
+
+const cleanupNewUpload = async (filePath)=>{
+    if(!filePath || typeof filePath !== "string") return;
+
+    if(!filePath.startsWith("/uploads/")){
+        console.error("Skip unsafe path: ",filePath);
+        return;
+    }
+
+    const absolutePath = path.join(process.cwd(),"public",filePath.replace(/^\/+/,""));
+
+    if(!absolutePath.startsWith(UPLOAD_DIR)){
+        console.log("Path outside uploads folder: ", absolutePath);
+        return;
+    }
+
+    try{
+        await fs.promises.unlink(absolutePath);
+    }catch(error){
+        // ENOENT = 'Error No Entry'
+        
+        // Posix Error Codes
+        // #define ENOENT 2 // No such file or directory
+        // #define EACCES 13 // Permission denied
+        // #define EEXIST 17 // File exists
+
+        // user 1 request Delete Blog Post > file delete
+        // user 1 request Delete Blog Post > ENOENT
+
+        
+        if(error.code !== "ENOENT"){
+            console.log("File delete error: ",error.message);
+        }
+    }
+}
 
 const blogController = {
     index:async(req,res)=>{
         try{
-            const q = req.query.q?.trim() || "";
-            console.log(q);
-
-            const requestPage = Number.parseInt(req.query.page,10) || 1; // default 1, parseInt() is call global function, Number.parseInt(value, radix) is call Number object's static method.
-            const currentPage = Number.isInteger(requestPage) && requestPage > 0 ? requestPage : 1; // default 1
-
-            const limit = Number.parseInt(req.query.limit,10) || 5; // default 1
-
-            const filter = q ? {
-                $or:[
-                    {
-                        name:{
-                            $regex: q,
-                            $options: "i"
-                        }
-                    },
-                    {
-                        email:{
-                            $regex: q,
-                            $options: "i"
-                        }
-                    },
-                    {
-                        phone:{
-                            $regex: q,
-                            $options: "i"
-                        }
-                    },
-                    {
-                        course:{
-                            $regex: q,
-                            $options: "i"
-                        },
-                    }
-                ]
-            } :{};
-
-            const totalBlogs = await Blog.countDocuments(filter);
-
-            const totalPages = Math.max(Math.ceil(totalBlogs/limit),1);
-
-            const safeCurrentPage = Math.min(currentPage,totalPages);
-            const skip = (safeCurrentPage - 1) * limit; // 1st page 5 [(1 - 1) * 5 = 0], 2nd page 5 [ (2 - 1) * 5 = 1 * 5 = 5] 
-
-            const blogs = await Blog
-            .find(filter)
-            .sort({createdAt: -1})
-            .skip(skip)
-            .limit(limit);
+            const blogs = await Blog.find().sort({createdAt: -1})
 
             res.render("blogs/index",{
                 blogs,
-                q,
-                totalBlogs,
-                limit: limit,
-                currentPage: safeCurrentPage,
-                totalPages,
-                query: req.query // for up coming page Query String
             });
         }catch(error){
-            // res.send(error.message)
+            console.leror(error);
 
-            req.flash("error",error.message);
-            return res.redirect('/');
+            req.flash("error","Unable to load blogs");
+            return res.redirect('/blogs');
         }
     },
     create:(req,res)=>{
@@ -74,93 +60,39 @@ const blogController = {
     },
     store:async(req,res)=>{
         try{
-            const {name,email,phone,course} = req.body;
+            const {title, description} = req.body;
+            if(!title?.trim() || !description?.trim()){
+                await cleanupNewUpload(req.file ? `/uploads/blogs/${req.file.filename}` : null);
+
+                req.flash("error","Title and description are required.");
+                return res.redirect("/blogs/create");
+            }
+
+            if(!req.file){
+                req.flash("error","Blog image is required.");
+                return res.redirect("/blogs/create");
+            }
+
 
             await Blog.create({
-                name,
-                email,
-                phone,
-                course
+                title: title.trim(),
+                description: description.trim(),
+                image: req.file ? `/uploads/blogs/${req.file.filename}` : null,
+                author: req.session.user.id
             })
 
             req.flash("success","Blog created successfully");
             return res.redirect("/blogs");
         }catch(error){
-            // res.send(error.message)
+            console.leror(error);
+            
+            await cleanupNewUpload(req.file ? `/uploads/blogs/${req.file.filename}` : null);
 
-            req.flash("error",error.message);
-            return res.redirect('/');
+            req.flash("error", " Unable to create blog.");
+            return res.redirect('/blogs/create');
         }
     },
-    show:async(req,res)=>{
-        try{
-            const blog = await Blog.findById(req.params.id);
-
-            if(!blog){
-                return res.send("Studet not found");
-            }
-
-            res.render("blogs/show",{
-                blog
-            });
-        }catch(error){
-            // res.send(error.message)
-
-            req.flash("error",error.message);
-            return res.redirect('/');
-        }
-    },
-    edit:async(req,res)=>{
-        try{
-            const blog = await Blog.findById(req.params.id);
-
-            if(!blog){
-                return res.send("Blog not found");
-            }
-
-            res.render("blogs/edit",{
-                blog
-            });
-        }catch(error){
-            // res.send(error.message)
-
-            req.flash("error",error.message);
-            return res.redirect('/');
-        }
-    },
-    update:async(req,res)=>{
-        try{
-            const {name,email,phone,course} = req.body;
-
-            await Blog.findByIdAndUpdate(req.params.id,{
-                name,
-                email,
-                phone,
-                course
-            })
-
-            req.flash("success","Blog updated successfully");
-            return res.redirect("/blogs");
-        }catch(error){
-            // res.send(error.message)
-
-            req.flash("error",error.message);
-            return res.redirect(`/blogs/${req.params.id}/edit`);
-        }
-    },
-    destroy:async(req,res)=>{
-        try{
-            const blog = await Blog.findByIdAndDelete(req.params.id);
-
-            req.flash("success","Blog deleted successfully");
-            return res.redirect("/blogs");
-        }catch(error){
-            // res.send(error.message)
-
-            req.flash("error",error.message);
-            return res.redirect(`/blogs/${req.params.id}/edit`);
-        }
-    },
+  
 }
 module.exports = blogController;
 

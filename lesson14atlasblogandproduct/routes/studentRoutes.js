@@ -7,7 +7,7 @@ const studentController = require("../controllers/studentController");
 const {isAuth,isAdmin} = require("../middlewares/authMiddleware");
 
 // All student routes require authentication
-router.use(isAuth);
+// router.use(isAuth);
 
 // student route
 // router.get("/",studentController.index);
