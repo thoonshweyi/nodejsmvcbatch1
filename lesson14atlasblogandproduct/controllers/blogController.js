@@ -43,7 +43,15 @@ const cleanupNewUpload = async (filePath)=>{
 const blogController = {
     index:async(req,res)=>{
         try{
-            const blogs = await Blog.find().sort({createdAt: -1})
+            const blogs = await Blog.find().populate("author","name email").sort({createdAt: -1})
+
+            // populate("author","name") -> name
+            // populate("author","name email") -> name email
+            // populate("author","name email -_id") -> name email, except _id **
+
+            // We can't mix Inclusive & Exclusive (exceipt _id)
+            // populate("author","name email -role") -> x
+            // populate("author","-password -role") -> _id name email createdAt updatedAt 
 
             res.render("blogs/index",{
                 blogs,

@@ -13,8 +13,9 @@
         <div>
             <% if(currentUser){ %>
                 <a href="/students">Students</a>
-
                 <a href="/blogs">Blogs</a>
+                <a href="/products">Products</a>
+
 
                 <% if(currentUser.role === 'admin'){ %>
                     <a href="/students/create">Create Student</a>

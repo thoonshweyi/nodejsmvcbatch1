@@ -9,7 +9,7 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const blogRoutes = require("./routes/blogRoutes");
-
+const productRoutes = require("./routes/productRoutes");
 
 
 const app = express();
@@ -60,6 +60,7 @@ app.get('/',(req,res)=>{
 // Routes
 app.use('/students',studentRoutes);
 app.use('/blogs', blogRoutes);
+app.use('/products', productRoutes);
 
 app.use((req,res)=>{
     return res.status(404).send("404 - Page not found");

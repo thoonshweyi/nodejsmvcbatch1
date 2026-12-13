@@ -1,0 +1,64 @@
+<%- include("../partials/header") %>
+    <div class="page-header">
+        <div>
+            <h3>Product List</h3>
+            <p class="text-muted">Total Products: <%= products.length %></p>
+        </div>
+
+        <% if(currentUser.role == 'admin'){ %>
+            <a href="/products/create" class="btn">Create Product</a>
+        <% } %>
+    </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>No</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>SKU</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Stock Status</th>
+            </tr>
+            </thead>
+
+            <tbody>
+                <% if(products.length > 0){ %>
+                    <% products.forEach((product,index)=>{ %>
+                        <tr>
+                            <td><%= index+1 %></td>
+                            <td>
+                                <% if(product.image){ %>
+                                    <img src="<%= product.image %>" class="product-thumbnail" alt="<%= product.name %>">
+                                <% }else{ %>
+                                    <div class="product-empty-image">No Image</div>
+                                <% } %>
+                            </td>
+                            <td><%= product.name %></td>
+                            <td><%= product.sku %></td>
+                            <td><%= product.price %> MMK</td>
+                            <td><%= product.quantity %></td>
+                            <td>
+                                <% if(product.quantity > 0){ %>
+                                    <span class="badge badge-success">In Stock</span>
+                                <% }else{ %>
+                                    <span class="badge badge-success">Out of Stock</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% }else{ %>
+                    <tr class="empty-state">
+                        <td colspan="7"> No Product found.</td>
+                    </tr>
+                <% } %>
+
+            </tbody>
+        </table>
+
+       
+ 
+
+
+<%- include("../partials/footer") %>

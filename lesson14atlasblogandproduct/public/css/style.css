@@ -189,7 +189,7 @@ input{
 
 }
 
-.blog-empty-image{
+.blog-empty-image, .product-empty-image{
     background-color: #999;
     color: #eee;
 
@@ -197,6 +197,7 @@ input{
     justify-content: center;
     align-items: center;
 }
+
 
 .blog-content{
     padding: 20px;
@@ -214,7 +215,7 @@ input{
 
     padding: 30px;
 }
-/* End Blogs */
+
 
 /* create */
 textarea{
@@ -228,6 +229,14 @@ textarea{
 .text-muted{
     color: #6b6b6b;
 }
+/* End Blogs */
+
+/* Start Product */
+.product-thumbnail{
+    width: 80px;
+}
+/* End Prouct */
+
 
 .footer{
     text-align: center;
